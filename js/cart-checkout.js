@@ -37,12 +37,8 @@ function countWords(text) {
 
 /* ================= ATURAN PRE-ORDER MINIMAL H-3 ================= */
 function getMinOrderDateObj() {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const minDate = new Date(today);
-  const offsetDays = Number(ROMANCE_WA_CONFIG.minimalHariPO || 3);
-  minDate.setDate(today.getDate() + offsetDays);
-  return minDate;
+  const [year, month, day] = ROMANCE_WA_CONFIG.earliestSlotDate.split("-").map(Number);
+  return new Date(year, month - 1, day);
 }
 
 function formatDateISO(dateObj) {
@@ -224,7 +220,6 @@ function resolveCartItems(cartEntries) {
 
 function buildOrderPayload({
   cart,
-  buyerName,
   buyerPhone,
   buyerAddress,
   eventDate,
@@ -246,7 +241,6 @@ function buildOrderPayload({
     tanggal,
     jam,
     eventDate,
-    buyerName,
     buyerPhone,
     buyerAddress,
     writingText,
@@ -271,8 +265,8 @@ function buildWarmWhatsAppMessage(order) {
     : "(Belum ada item dicentang di keranjang)";
 
   const deliveryBlock = order.isDropship
-    ? `🎁 *Dikirim sebagai Dropshipper*\n• Pemesan: ${order.buyerName} (${order.buyerPhone})\n• Alamat Pemesan: ${order.buyerAddress}\n• Penerima: *${order.recipientName}*\n• Alamat Penerima: ${order.recipientAddress}`
-    : `📍 *Detail Pemesan*\n• Nama: ${order.buyerName}\n• No. WA: ${order.buyerPhone}\n• Alamat Lengkap: ${order.buyerAddress}`;
+    ? `🎁 *Dikirim sebagai Dropshipper*\n• No. WA Pemesan: ${order.buyerPhone}\n• Alamat Pemesan: ${order.buyerAddress}\n• Penerima: *${order.recipientName}*\n• Alamat Penerima: ${order.recipientAddress}`
+    : `📍 *Detail Pemesan*\n• No. WA: ${order.buyerPhone}\n• Alamat Lengkap: ${order.buyerAddress}`;
 
   const paymentClosing =
     order.paymentMethod === "QRIS (ShopeePay)"
@@ -317,7 +311,6 @@ function buildPlainReceiptText(order) {
     `Penempatan   : ${order.writingPlacement}`,
     "------------------------------------------",
     "DATA PEMESAN",
-    `Nama         : ${order.buyerName}`,
     `No. WA       : ${order.buyerPhone}`,
     `Alamat       : ${order.buyerAddress}`
   ];
@@ -652,7 +645,6 @@ function refreshLiveWhatsAppPreview() {
   if (!previewEl) return;
 
   const checkedCart = getCheckedCart();
-  const buyerName = document.getElementById("buyer-name")?.value.trim() || "(Isi Nama Pemesan)";
   const buyerPhone = document.getElementById("buyer-phone")?.value.trim() || "(Isi No. WhatsApp)";
   const buyerAddress = document.getElementById("buyer-address")?.value.trim() || "(Isi Alamat Lengkap)";
   const eventDate = document.getElementById("event-date")?.value || formatDateISO(getMinOrderDateObj());
@@ -667,7 +659,6 @@ function refreshLiveWhatsAppPreview() {
 
   const draftOrder = buildOrderPayload({
     cart: checkedCart,
-    buyerName,
     buyerPhone,
     buyerAddress,
     eventDate,
@@ -724,7 +715,7 @@ function renderInvoiceHTML(order, waUrl) {
         <div><strong>Tanggal &amp; Jam:</strong><br />${order.tanggal}<br />${order.jam}</div>
         <div><strong>Tgl Perayaan/Kirim:</strong><br />${formatDateReadableIndo(order.eventDate)}</div>
         <div><strong>Metode Bayar:</strong><br />${escapeHTML(order.paymentMethod)}</div>
-        <div><strong>Pemesan:</strong><br />${escapeHTML(order.buyerName)} (${escapeHTML(order.buyerPhone)})<br /><span style="color: var(--text-muted);">${escapeHTML(order.buyerAddress)}</span></div>
+        <div><strong>Pemesan:</strong><br />${escapeHTML(order.buyerPhone)}<br /><span style="color: var(--text-muted);">${escapeHTML(order.buyerAddress)}</span></div>
       </div>
 
       <div style="background: #fdf2f5; border: 1px solid var(--border-soft); padding: 10px 12px; border-radius: 12px; font-size: 0.83rem; margin-bottom: 12px;">
@@ -1059,7 +1050,7 @@ Boleh dibantu diskusi desain, pilihan rasa, & slot PO (minimal H-${ROMANCE_WA_CO
   }
 
   [
-    "buyer-name", "buyer-phone", "buyer-address", "event-date",
+    "buyer-phone", "buyer-address", "event-date",
     "writing-text", "recipient-name", "recipient-address"
   ].forEach((id) => {
     const el = document.getElementById(id);
@@ -1098,7 +1089,6 @@ Boleh dibantu diskusi desain, pilihan rasa, & slot PO (minimal H-${ROMANCE_WA_CO
       return;
     }
 
-    const buyerName = document.getElementById("buyer-name").value.trim();
     const buyerPhone = document.getElementById("buyer-phone").value.trim();
     const buyerAddress = document.getElementById("buyer-address").value.trim();
     const eventDate = document.getElementById("event-date").value;
@@ -1110,8 +1100,8 @@ Boleh dibantu diskusi desain, pilihan rasa, & slot PO (minimal H-${ROMANCE_WA_CO
     const paymentMethod =
       document.querySelector('input[name="payment-method"]:checked')?.value || "QRIS (ShopeePay)";
 
-    if (!buyerName || !buyerPhone || !buyerAddress || !eventDate) {
-      alert("Mohon lengkapi Nama Pemesan, Nomor Telepon, Alamat Lengkap (Blok/Gang), dan Tanggal Perayaan.");
+    if (!buyerPhone || !buyerAddress || !eventDate) {
+      alert("Mohon lengkapi Nomor Telepon, Alamat Lengkap (Blok/Gang), dan Tanggal Perayaan.");
       return;
     }
 
@@ -1141,7 +1131,6 @@ Boleh dibantu diskusi desain, pilihan rasa, & slot PO (minimal H-${ROMANCE_WA_CO
 
     const order = buildOrderPayload({
       cart: checkedCart,
-      buyerName,
       buyerPhone,
       buyerAddress,
       eventDate,

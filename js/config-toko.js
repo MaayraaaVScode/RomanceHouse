@@ -15,6 +15,7 @@ const ROMANCE_WA_CONFIG = {
 
   // Minimal hari Pre-Order (3 = minimal pemesanan H-3 sebelum tanggal acara)
   minimalHariPO: 3,
+  earliestSlotDate: "2026-12-13",
 
   // File gambar Barcode QRIS (ShopeePay)
   qrisImage: "images/qris-shopeepay.svg",
