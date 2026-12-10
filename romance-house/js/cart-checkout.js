@@ -170,10 +170,9 @@ function getWhatsAppUrl(messageText) {
 }
 
 function openWhatsAppConsultation(customTopic = "") {
-  const minH3 = formatDateReadableIndo(formatDateISO(getMinOrderDateObj()));
   const msg = customTopic
-    ? `Hai tim ${ROMANCE_WA_CONFIG.storeName} 🌸 Aku ingin konsultasi mengenai *${customTopic}* (PO minimal H-${ROMANCE_WA_CONFIG.minimalHariPO}, slot tercepat mulai ${minH3}). Boleh dibantu arahan desain, rasa, & ketersediaan tanggalnya ya kak? ✨`
-    : `Hai tim ${ROMANCE_WA_CONFIG.storeName} 🌸 Aku ingin konsultasi desain custom cake (PO minimal H-${ROMANCE_WA_CONFIG.minimalHariPO}, mulai ${minH3}). Boleh minta rekomendasinya ya kak? ✨`;
+    ? `Hai tim ${ROMANCE_WA_CONFIG.storeName} 🌸 Aku ingin konsultasi mengenai *${customTopic}* (PO minimal H-${ROMANCE_WA_CONFIG.minimalHariPO}). Boleh dibantu arahan desain, rasa, & ketersediaan tanggalnya ya kak? ✨`
+    : `Hai tim ${ROMANCE_WA_CONFIG.storeName} 🌸 Aku ingin konsultasi desain custom cake (PO minimal H-${ROMANCE_WA_CONFIG.minimalHariPO}). Boleh minta rekomendasinya ya kak? ✨`;
   window.open(getWhatsAppUrl(msg), "_blank", "noopener,noreferrer");
 }
 
@@ -845,9 +844,6 @@ function initCartCheckoutPage() {
       el.min = minISO;
       if (!el.value || el.value < minISO) el.value = minISO;
     }
-  });
-  document.querySelectorAll("[data-min-po-label]").forEach((el) => {
-    el.textContent = formatDateReadableIndo(minISO);
   });
 
   // Set gambar QRIS

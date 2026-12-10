@@ -105,21 +105,6 @@ img {
   transition: width 0.1s linear;
 }
 
-/* ================= PO H-3 ANNOUNCEMENT BAR ================= */
-.po-announcement-bar {
-  background: linear-gradient(90deg, #f7d2e0, #ffe6ef, #f7d2e0);
-  color: var(--text-espresso);
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-align: center;
-  padding: 8px 14px;
-  border-bottom: 1px solid var(--border-soft);
-}
-
-.po-announcement-bar strong {
-  color: var(--accent-pink-dark);
-}
-
 /* ================= HEADER & DROPDOWN NAVIGATION ================= */
 .site-header {
   position: sticky;

@@ -457,16 +457,6 @@ function initScrollEffects() {
   });
 }
 
-function initPoAnnouncement() {
-  const minDateFormatted = formatDateReadableIndo(formatDateISO(getMinOrderDateObj()));
-  document.querySelectorAll("[data-po-days]").forEach((el) => {
-    el.textContent = `H-${ROMANCE_WA_CONFIG.minimalHariPO}`;
-  });
-  document.querySelectorAll("[data-po-earliest]").forEach((el) => {
-    el.textContent = minDateFormatted;
-  });
-}
-
 /* =========================================================================
    SCROLL REVEAL OBSERVER (DIPERTAHANKAN: MUNCUL LEMBUT DARI BAWAH KE ATAS)
    ========================================================================= */
@@ -926,7 +916,6 @@ function initPageGridsAndForms() {
 
 document.addEventListener("DOMContentLoaded", () => {
   updateCartBadges();
-  initPoAnnouncement();
   initMobileAndDropdownNav();
   initScrollEffects();
   initPageGridsAndForms();
