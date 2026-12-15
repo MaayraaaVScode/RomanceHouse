@@ -241,6 +241,98 @@
         </div>
       </div>
     </section>
+    <!-- Bagian Kritik, Saran & Keluh Kesah Pembeli (Langsung ke WhatsApp) -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="info-card scroll-reveal" style="border-color: #f3c4d6;">
+          <span class="eyebrow">Suara Pelanggan Romance House</span>
+          <h2 style="font-size: 1.55rem; margin-bottom: 6px;">Kritik, Saran &amp; Keluh Kesah Setelah Pemesanan</h2>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 18px;">
+            Sudah pernah memesan kue di Romance House? Ceritakan pengalaman, saran perbaikan, maupun keluh kesahmu mengenai rasa, tampilan, atau pengiriman agar kami bisa terus memberikan yang terbaik. Pesanmu akan langsung diteruskan ke WhatsApp Admin.
+          </p>
+
+          <form id="contact-feedback-form">
+            <div class="split-grid-2" style="gap: 12px;">
+              <div class="form-group">
+                <label class="form-label" for="feedback-name">Nama Pembeli *</label>
+                <input type="text" id="feedback-name" class="form-control" placeholder="Nama kamu" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="feedback-product">Kue yang Pernah Dipesan (Opsional)</label>
+                <input type="text" id="feedback-product" class="form-control" placeholder="Contoh: Signature Strawberry / Dimsum Cake / Custom Whole Cake" />
+              </div>
+            </div>
+
+            <div class="split-grid-2" style="gap: 12px;">
+              <div class="form-group">
+                <label class="form-label" for="feedback-category">Kategori Masukan *</label>
+                <select id="feedback-category" class="form-control">
+                  <option value="Saran & Masukan Perbaikan">Saran &amp; Masukan Perbaikan</option>
+                  <option value="Keluhan Rasa / Tekstur / Desain Kue">Keluhan Rasa / Tekstur / Desain Kue</option>
+                  <option value="Keluhan Kemasan / Pengiriman">Keluhan Kemasan / Pengiriman</option>
+                  <option value="Pelayanan Admin">Pelayanan Admin</option>
+                  <option value="Apresiasi & Pengalaman Positif">Apresiasi &amp; Pengalaman Positif</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="feedback-rating">Penilaian Pengalaman *</label>
+                <select id="feedback-rating" class="form-control">
+                  <option value="⭐⭐⭐⭐⭐ (5/5 — Sangat Puas)">⭐⭐⭐⭐⭐ (5/5 — Sangat Puas)</option>
+                  <option value="⭐⭐⭐⭐ (4/5 — Puas)">⭐⭐⭐⭐ (4/5 — Puas)</option>
+                  <option value="⭐⭐⭐ (3/5 — Cukup)">⭐⭐⭐ (3/5 — Cukup)</option>
+                  <option value="⭐⭐ (2/5 — Kurang Puas)">⭐⭐ (2/5 — Kurang Puas)</option>
+                  <option value="⭐ (1/5 — Perlu Perbaikan)">⭐ (1/5 — Perlu Perbaikan)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="feedback-message">Isi Kritik, Saran, atau Keluh Kesah *</label>
+              <textarea id="feedback-message" rows="4" class="form-control" placeholder="Tuliskan keluh kesah, kesan setelah mencicipi kue, atau saran untuk Romance House..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-wa" style="width: 100%;">
+              💬 Kirim Kritik &amp; Saran ke WhatsApp Admin
+            </button>
+          </form>
+
+          <div id="feedback-status-note" style="display: none; margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--bg-blush); font-size: 0.86rem; color: var(--text-espresso);">
+            🌸 Terima kasih banyak atas masukanmu! Jendela WhatsApp telah dibuka untuk mengirimkan kritik &amp; saranmu ke admin Romance House.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      document.getElementById("contact-feedback-form")?.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const nama = document.getElementById("feedback-name").value.trim();
+        const produk = document.getElementById("feedback-product").value.trim() || "-";
+        const kategori = document.getElementById("feedback-category").value;
+        const rating = document.getElementById("feedback-rating").value;
+        const pesan = document.getElementById("feedback-message").value.trim();
+
+        const phone = (typeof ROMANCE_WA_CONFIG !== "undefined" && ROMANCE_WA_CONFIG.phone)
+          ? String(ROMANCE_WA_CONFIG.phone).replace(/\D/g, "")
+          : "6282136793126";
+
+        const waText =
+          `Halo tim Romance House 🌸 Aku ingin menyampaikan *Kritik & Saran Pembeli*:\n\n` +
+          `👤 *Nama:* ${nama}\n` +
+          `🎂 *Kue yang Dipesan:* ${produk}\n` +
+          `📌 *Kategori:* ${kategori}\n` +
+          `⭐ *Penilaian:* ${rating}\n\n` +
+          `📝 *Kritik / Saran / Keluh Kesah:*\n${pesan}\n\n` +
+          `Terima kasih ya kak ✨`;
+
+        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(waText)}`, "_blank", "noopener,noreferrer");
+
+        const noteEl = document.getElementById("feedback-status-note");
+        if (noteEl) noteEl.style.display = "block";
+        this.reset();
+      });
+    </script>
   </main>
 
   <footer class="site-footer">
