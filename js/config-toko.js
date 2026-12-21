@@ -17,7 +17,7 @@ const ROMANCE_WA_CONFIG = {
   minimalHariPO: 3,
 
   // File gambar Barcode QRIS (ShopeePay)
-  qrisImage: "images/qris-shopeepay.svg",
+  qrisImage: "images/qris-asli.png",
   qrisLabel: "QRIS (ShopeePay) — Romance House"
 };
 

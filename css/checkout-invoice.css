@@ -1,0 +1,114 @@
+/* =========================================================================
+   ROMANCE HOUSE - CSS/CHECKOUT-INVOICE.CSS
+   Styling Panel QRIS, Live Preview WhatsApp, Nota & Tiket Konsultasi PDF
+   ========================================================================= */
+
+.qris-panel {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  text-align: center;
+  background: var(--bg-blush);
+  border: 1.5px dashed #e29ab5;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.qris-panel img {
+  max-width: 196px;
+  border-radius: 14px;
+  background: #ffffff;
+  padding: 8px;
+  border: 1px solid var(--border-soft);
+}
+
+.wa-preview-box {
+  background: #fdf2f6;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.wa-preview-pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.78rem;
+  color: var(--text-espresso);
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 10px 12px;
+  max-height: 220px;
+  overflow-y: auto;
+  line-height: 1.5;
+}
+
+.invoice-card {
+  background: #ffffff;
+  border: 1.5px solid #e9b7ca;
+  border-radius: 20px;
+  padding: 20px;
+  margin-top: 18px;
+  box-shadow: var(--shadow-soft);
+}
+
+.invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1.5px dashed var(--border-soft);
+}
+
+.invoice-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  font-size: 0.82rem;
+  margin-bottom: 12px;
+}
+
+.invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  margin-bottom: 10px;
+}
+
+.invoice-table th,
+.invoice-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border-soft);
+  text-align: left;
+}
+
+.invoice-table th:last-child,
+.invoice-table td:last-child {
+  text-align: right;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-invoice,
+  #printable-invoice * {
+    visibility: visible;
+  }
+  #printable-invoice {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none;
+    box-shadow: none;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
